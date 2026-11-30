@@ -44,7 +44,7 @@ public class StaffSubMenu implements Menu {
         Staff loggedStaff;
         ArrayList<Staff> employees = staffManager.getAllStaff();
         int staffexitvalue1 = employees.size();//Value will change as staff are added
-        final int STAFFEXITVALUE2 = 4; //The value of the exit option in the staff submenu
+        final int STAFFEXITVALUE2 = 5; //The value of the exit option in the staff submenu
         
         if(employees.size() == 0) {
             System.out.println("No active staff");
@@ -88,7 +88,8 @@ public class StaffSubMenu implements Menu {
         System.out.println("1. View Assigned Maintenance Requests");
         System.out.println("2. Update Assigned Maintenance Requests");
         System.out.println("3. View Personal Info");
-        System.out.println("4. Return to Main Menu");
+        System.out.println("4. Update Personal Info");
+        System.out.println("5. Return to Main Menu");
 
     }
 
@@ -111,6 +112,9 @@ public class StaffSubMenu implements Menu {
                 staffOptions.viewPersonalInfo();
                 break;
             case 4:
+                staffOptions.updatePersonalInfo();
+                break;
+            case 5:
                 System.out.println("Exiting staff menu.");
                 break;
             default:
