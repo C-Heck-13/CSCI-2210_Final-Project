@@ -80,7 +80,10 @@ public class StaffOptions {
         staff.displayInfo();
         System.out.println("=========================================");
     }
-    
+
+    /**
+     * Allows the staff member to Update their Personal information
+     */
     public void updatePersonalInfo() {
         System.out.println("1. Name - " + staff.getName());
         System.out.println("2. Phone - " + staff.getPhone());
