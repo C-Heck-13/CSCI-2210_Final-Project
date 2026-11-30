@@ -130,4 +130,50 @@ public class TenantOptions {
             System.out.println("Invalid rating.");
         }
     }
+
+    /**
+     * Prints the personal information for a tenant
+     */
+    public void viewPersonalInfo(Tenant tenant) {
+        System.out.println("=========================================");
+        System.out.println("           TENANT PERSONAL INFO           ");
+        System.out.println("=========================================");
+        tenant.displayInfo();
+        System.out.println("=========================================");
+    }
+
+    public void updatePersonalInfo(Tenant tenant) {
+        System.out.println("1. Name - " + tenant.getName());
+        System.out.println("2. Phone - " + tenant.getPhone());
+        System.out.println("3. Email- " + tenant.getEmail());
+
+        System.out.println("Select the number you want to Update: ");
+        int updChoice = scanner.nextInt();
+        scanner.nextLine();
+
+        switch (updChoice) {
+            case 1:
+                System.out.print("Enter new name: ");
+                String newName = scanner.nextLine();
+                tenant.setName(newName);
+                System.out.println("Name updated.");
+                break;
+            case 2:
+                System.out.print("Enter new phone: ");
+                String newPhone = scanner.nextLine();
+                tenant.setPhone(newPhone);
+                System.out.println("Phone updated.");
+                break;
+            case 3:
+                System.out.print("Enter new email: ");
+                String newEmail = scanner.nextLine();
+                tenant.setEmail(newEmail);
+                System.out.println("Email updated.");
+                break;
+            default:
+                System.out.println("Invalid option. Please try again.");
+                break;
+        }
+
+    }
 }

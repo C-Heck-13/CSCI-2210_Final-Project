@@ -51,7 +51,7 @@ public class TenantSubMenu implements Menu {
         int selection2; //selection value for menu option
         ArrayList<Tenant> tenants = tenantManager.getTenants();
         int tenexitvalue1 = tenants.size(); //Value will change as tenants are added
-        final int TENEXITVALUE2 = 7; //The value of the exit option in the tenant submenu
+        final int TENEXITVALUE2 = 9; //The value of the exit option in the tenant submenu
         
         if(tenants.size() == 0) {
             System.out.println("No available tenants in system.");
@@ -97,7 +97,9 @@ public class TenantSubMenu implements Menu {
         System.out.println(" 4. View property");
         System.out.println(" 5. Pay rent");
         System.out.println(" 6. Leave feedback");
-        System.out.println(" 7. Log out");
+        System.out.println(" 7. View Personal Infomation");
+        System.out.println(" 8. Update Persnoal Information");
+        System.out.println(" 9. Log out");
     }
     
     /**
@@ -120,7 +122,9 @@ public class TenantSubMenu implements Menu {
                 };
                 break;
             case 6: tenantOptions.customerFeedback(); break;
-            case 7: System.out.println("Logging out and returning to Main Menu. Thank you, " + loggedTenant.getName() + "!"); break;
+            case 7: tenantOptions.viewPersonalInfo(loggedTenant); break;
+            case 8: tenantOptions.updatePersonalInfo(loggedTenant); break;
+            case 9: System.out.println("Logging out and returning to Main Menu. Thank you, " + loggedTenant.getName() + "!"); break;
             default: System.out.println("Invalid option selected."); break;
         }
     }

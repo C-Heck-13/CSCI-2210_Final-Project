@@ -62,6 +62,14 @@ public class Tenant extends User {
     public String getEmail() {
         return email;
     }
+
+    /**
+     * Updates the email assigned to the tenant
+     * @param email
+     */
+    public void setEmail(String email) {
+        this.email = email;
+    }
     
     /**
      * Allows the tenant to submit a new maintenance request
@@ -87,4 +95,29 @@ public class Tenant extends User {
     public ArrayList<MaintenanceRequest> getRequest() { 
         return requests; 
     }
-}
+
+
+    /**
+     * Overrides the display info in the super class to display
+     * tenant specific info
+     */
+    @Override
+    public void displayInfo() {
+        System.out.println("Tenant ID: " + getID());
+        System.out.println("Name: " + getName());
+        System.out.println("Phone: " + getPhone());
+        System.out.println("Email: " + email);
+        if (property != null) {
+            System.out.println("Property: " + property.getAddress()); // or just + property if toString() is overridden
+        } else {
+            System.out.println("Property: None assigned");
+        }
+        if (lease != null) {
+            System.out.println("Lease: " + lease); // uses Lease's toString(), or call getters like lease.getTerm()
+        } else {
+            System.out.println("Lease: None assigned");
+        }
+
+        System.out.println("Maintenance Requests: " + requests.size());
+    }
+} 
