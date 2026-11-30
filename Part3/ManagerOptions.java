@@ -219,6 +219,30 @@ public void addProperty() {
     }
 
     /**
+    * This method creates a new Tenant in the system outside of creating a new lease.
+    * NOTE: Creating a new lease also creates a Tenant in the system
+    */
+    public void addTenant() {
+        System.out.print("Enter the Tenant System ID: ");
+        int id = scanner.nextInt();
+        scanner.nextLine();
+        System.out.println("");
+        System.out.print("Tenant Name: ");
+        String name = scanner.nextLine();
+        System.out.println("");
+        System.out.print("Tenant Phone number: ");
+        String phone = scanner.nextLine();
+        System.out.println("");
+        System.out.print("Tenant Email: ");
+        String email = scanner.nextLine();
+        System.out.println("");
+
+        Tenant tenant = new Tenant(id, name, phone, email);
+        tenantManager.addTenant(tenant);
+        System.out.println("Tenant added to system");
+    }
+    
+    /**
      * This method creates a new lease for a new Tenant.
      * It also serves the purpose of creating a new Tenant and adding them to the system.
      */
