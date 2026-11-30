@@ -142,6 +142,10 @@ public class TenantOptions {
         System.out.println("=========================================");
     }
 
+    /**
+     * Allows the Tenant to Update their information
+     * @param tenant the tenant to search for specific tenant information
+     */
     public void updatePersonalInfo(Tenant tenant) {
         System.out.println("1. Name - " + tenant.getName());
         System.out.println("2. Phone - " + tenant.getPhone());
