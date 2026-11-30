@@ -67,5 +67,4 @@ public class PropertyManager {
         public ArrayList<Property> getProperties() {
         return properties;
     }
-    }
 }
