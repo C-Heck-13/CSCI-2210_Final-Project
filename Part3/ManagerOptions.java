@@ -98,61 +98,51 @@ public class ManagerOptions {
     /**
      * This method creates a new property to be added to the system.
      */
-    public void addProperty() {
-        Tenant assignedTenant;
-        ArrayList<Tenant> tenants = tenantManager.getTenants();
-        
-        System.out.print("Enter the property address: ");
-        String address = scanner.nextLine();
-        System.out.println("");
-        System.out.print("Enter the property's monthly rent: ");
-        float rentAmount = scanner.nextFloat();
-        scanner.nextLine();
-        System.out.println("");
-        
-        System.out.print("Add a tenant? Yes or No");
+public void addProperty() {
+    Tenant assignedTenant = null;
+    ArrayList<Tenant> tenants = tenantManager.getTenants();
+
+    System.out.print("Enter the property address: ");
+    String address = scanner.nextLine();
+    System.out.print("Enter the property's monthly rent: ");
+    float rentAmount = scanner.nextFloat();
+    scanner.nextLine();
+    System.out.print("Number of bedrooms: ");
+    int numBed = scanner.nextInt();
+    scanner.nextLine();
+    System.out.print("Number of bathrooms: ");
+    int numBath = scanner.nextInt();
+    scanner.nextLine();
+
+    if (!tenants.isEmpty()) {
+        System.out.print("Assign an existing tenant? Yes or No: ");
         String response = scanner.nextLine();
-        System.out.println("");
-        if(response.equalsIgnoreCase("No")) {
-            assignedTenant = null;
-        }
-        else if (tenants.isEmpty()) {
-            System.out.println("No tenants to add.");
-            assignedTenant = null;
-        }
-        else {
-            int lineCount = 0;
-            System.out.println("Available Tenants:");
-                    for(Tenant tenant : tenants) {
-                        System.out.println(lineCount + ". " + tenant.getName());
-                        lineCount++;
-                    }
+        if (response.equalsIgnoreCase("Yes")) {
+            for (int i = 0; i < tenants.size(); i++) {
+                System.out.println((i + 1) + ". " + tenants.get(i).getName());
+            }
             System.out.print("Select a Tenant: ");
             int selection = scanner.nextInt();
             scanner.nextLine();
-            System.out.println("");
-            assignedTenant = tenants.get(selection);
+            if (selection < 1 || selection > tenants.size()) {
+                System.out.println("Invalid selection. No tenant assigned.");
+            } else {
+                assignedTenant = tenants.get(selection - 1);
+            }
         }
-        Rent rent = new Rent(rentAmount, rentAmount, "1st of Month", assignedTenant);
-        System.out.print("Occupied? Yes or No: ");
-        String answer = scanner.nextLine();
-        System.out.println("");
-        boolean occupied;
-        if(answer.equalsIgnoreCase("Yes")) {
-            occupied = true;
-        }
-        else {
-            occupied = false;
-        }
-        Property property = new Property(address, rent.getRentAmount(), occupied);
-        
-        property.setRentRecord(rent);
-        
-        if(assignedTenant != null) {
-            property.setTenant(assignedTenant);
-        }
-        propertyManager.addProperty(property);
     }
+
+    Rent rent = new Rent(rentAmount, rentAmount, "1st of Month", assignedTenant);
+    Property property = new Property(address, rent.getRentAmount(), false);
+    property.setSize(numBed, numBath);
+    property.setRentRecord(rent);
+
+    if (assignedTenant != null) {
+        property.setTenant(assignedTenant); // also marks it occupied
+    }
+    propertyManager.addProperty(property);
+    System.out.println("Property added.");
+}
     
     /**
      * This method displays all the active properties in the system
@@ -398,3 +388,6 @@ public class ManagerOptions {
         this.loggedManager = manager;
     }
 }
+  
+
+     
