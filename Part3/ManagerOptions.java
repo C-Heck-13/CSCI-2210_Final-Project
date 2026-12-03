@@ -298,6 +298,22 @@ public void addProperty() {
         tenant.setLease(lease);
         property.setTenant(tenant);
     }
+    
+    /**
+     * Displays the currently active leases
+     */
+    public void displayLeases() {
+        ArrayList<Lease> leases = leaseManager.getLeases();
+        if(leases.isEmpty()) {
+            System.out.println("No leases to display");
+        }
+        else {
+            for(Lease lease : leases) {
+                lease.generateLease();
+                System.out.println("");
+            }
+        }
+    }
 
     /**
      * This method serves as a move-out method, removing a tenant from the system

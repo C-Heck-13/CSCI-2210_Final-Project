@@ -44,4 +44,12 @@ public class LeaseManager {
         leases.remove(lease);
     }
     
+    /**
+     * Getter method - retrieves the array list of active leases
+     * @return 
+     */
+    public ArrayList getLeases() {
+        return leases;
+    }
+    
 }

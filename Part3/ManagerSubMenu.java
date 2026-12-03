@@ -52,7 +52,7 @@ public class ManagerSubMenu implements Menu {
         Manager loggedManager;
         ArrayList<Manager> managers = managerManager.getManagers();
         int mgrexitvalue1 = managers.size();//Value will change as managers are added
-        final int MGREXITVALUE2 = 14; //The value of the exit option in the manager submenu
+        final int MGREXITVALUE2 = 15; //The value of the exit option in the manager submenu
         
         System.out.println("Please select a user: ");
         do {
@@ -101,11 +101,12 @@ public class ManagerSubMenu implements Menu {
         System.out.println("7. Add New Staff Member");
         System.out.println("8. Add a Tenant");
         System.out.println("9. Create a new lease");
-        System.out.println("10. Close out a lease");
-        System.out.println("11. Assign a Maintenance Request");
-        System.out.println("12. Close a Completed Maintenance Request");
-        System.out.println("13. View Tenant Feedback");
-        System.out.println("14. Return to Main Menu");
+        System.out.println("10. View all current leases");
+        System.out.println("11. Close out a lease");
+        System.out.println("12. Assign a Maintenance Request");
+        System.out.println("13. Close a Completed Maintenance Request");
+        System.out.println("14. View Tenant Feedback");
+        System.out.println("15. Return to Main Menu");
 
     }
 
@@ -129,11 +130,12 @@ public class ManagerSubMenu implements Menu {
             case 7: managerOptions.addStaff(); break;
             case 8: managerOptions.addTenant(); break;
             case 9: managerOptions.createNewLease(); break;
-            case 10: managerOptions.closeLease(); break;
-            case 11: managerOptions.assignRequest(); break;
-            case 12: managerOptions.closeRequest(); break;
-            case 13: managerOptions.viewFeedback(); break;
-            case 14:
+            case 10: managerOptions.displayLeases(); break;
+            case 11: managerOptions.closeLease(); break;
+            case 12: managerOptions.assignRequest(); break;
+            case 13: managerOptions.closeRequest(); break;
+            case 14: managerOptions.viewFeedback(); break;
+            case 15:
                 System.out.println("Returning to Main Menu.");
                 break;
             default: 
