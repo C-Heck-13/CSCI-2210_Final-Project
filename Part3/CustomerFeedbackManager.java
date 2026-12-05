@@ -70,4 +70,7 @@ public class CustomerFeedbackManager {
             System.out.println("~~~~~~~~~~~~~End of Report~~~~~~~~~~~~~");
         }
     }
+    public ArrayList<CustomerFeedback> getAllFeedback() {
+    return feedbackList;
+}
 }
