@@ -159,4 +159,11 @@ public class Property {
         return rentRecord;
         }
     }
+    public int getNumBed() {
+    return numBed;
+}
+
+public int getNumBath() {
+    return numBath;
+}
 }

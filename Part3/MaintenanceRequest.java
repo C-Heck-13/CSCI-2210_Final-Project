@@ -102,6 +102,8 @@ public class MaintenanceRequest {
     public void setIssue(String issue) {
         this.issue = issue;
     }
-    
+    public Property getAddress() {
+    return address;
+}
     
 }

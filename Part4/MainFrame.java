@@ -16,17 +16,18 @@ public class MainFrame extends javax.swing.JFrame {
     private LeaseManager leaseManager = new LeaseManager();
     private CustomerFeedbackManager feedbackManager = new CustomerFeedbackManager();
     private MaintenanceRequestManager requestManager = new MaintenanceRequestManager();
-
+ 
     private Manager loggedManager;
     private Staff loggedStaff;
     private Tenant loggedTenant;
-
+ 
     /**
      * Constructor method - Creates new form MainFrame
      */
     public MainFrame() {
         loadAllData();
         initComponents();
+        wireTenantButtons();
         setLocationRelativeTo(null);
         showCard("home");
     }
@@ -34,10 +35,10 @@ public class MainFrame extends javax.swing.JFrame {
     private void showCard(String name) {
         ((java.awt.CardLayout) cardPanel.getLayout()).show(cardPanel, name);
     }
-
+ 
     private void loadAllData() {
         new File("data").mkdirs();
-
+ 
         for (String[] file : readRows("data/managers.csv")) {
             if (file.length >= 4) {
                 managerManager.addManager(new Manager(Integer.parseInt(file[0].trim()), file[1], file[2], file[3]));
@@ -47,7 +48,7 @@ public class MainFrame extends javax.swing.JFrame {
             managerManager.addManager(new Manager(1001, "Admin", "555-572-5757", "admin@propertymanager.sys"));
             saveManagers();
         }
-
+ 
         for (String[] file : readRows("data/staff.csv")) {
             if (file.length >= 5) {
                 Manager supervisor = findManager(Integer.parseInt(file[4].trim()));
@@ -64,7 +65,7 @@ public class MainFrame extends javax.swing.JFrame {
             supervisor.addStaff(staff);
             saveStaff();
         }
-
+ 
         for (String[] file : readRows("data/tenants.csv")) {
             if (file.length >= 4) {
                 tenantManager.addTenant(new Tenant(Integer.parseInt(file[0].trim()), file[1], file[2], file[3]));
@@ -74,8 +75,42 @@ public class MainFrame extends javax.swing.JFrame {
             tenantManager.addTenant(new Tenant(3001, "Eve", "555-988-3020", "eve@something.sys"));
             saveTenants();
         }
+ 
+        for (String[] row : readRows("data/properties.csv")) {
+            if (row.length >= 6) {
+                propertyManager.addProperty(new Property(row[1], Float.parseFloat(row[2].trim()), false, null,
+                        Integer.parseInt(row[4].trim()), Integer.parseInt(row[5].trim())));
+            }
+        }
+ 
+        // link each tenant to their property (PropertyID column in tenants.csv)
+        for (String[] row : readRows("data/tenants.csv")) {
+            if (row.length >= 5 && !row[4].trim().isEmpty()) {
+                Tenant t = tenantManager.findTenant(Integer.parseInt(row[0].trim()));
+                Property p = findProperty(Integer.parseInt(row[4].trim()));
+                if (t != null && p != null) p.setTenant(t);
+            }
+        }
+ 
+        for (String[] row : readRows("data/feedback.csv")) {
+            if (row.length >= 4) {
+                feedbackManager.addFeedback(new CustomerFeedback(Integer.parseInt(row[1].trim()),
+                        Integer.parseInt(row[2].trim()), row[3]));
+            }
+        }
+ 
+        for (String[] row : readRows("data/maintenance_requests.csv")) {
+            if (row.length >= 6) {
+                Property p = findProperty(Integer.parseInt(row[1].trim()));
+                if (p == null) continue;
+                MaintenanceRequest req = new MaintenanceRequest(p, row[2], row[3], row[4]);
+                if (!row[5].trim().isEmpty()) req.setAssignedStaff(findStaff(Integer.parseInt(row[5].trim())));
+                requestManager.addRequeset(req);
+                if (p.getTenant() != null) p.getTenant().getRequest().add(req);
+            }
+        }
     }
-
+ 
     private void saveManagers() {
         ArrayList<String> rows = new ArrayList<>();
         for (Manager manager : managerManager.getManagers()) {
@@ -83,7 +118,7 @@ public class MainFrame extends javax.swing.JFrame {
         }
         writeRows("data/managers.csv", "ID,Name,Phone,Email", rows);
     }
-
+ 
     private void saveStaff() {
         ArrayList<String> rows = new ArrayList<>();
         for (Staff staff : staffManager.getAllStaff()) {
@@ -92,22 +127,23 @@ public class MainFrame extends javax.swing.JFrame {
         }
         writeRows("data/staff.csv", "ID,Name,Phone,Role,SupervisorID", rows);
     }
-
+ 
     private void saveTenants() {
         List<String> rows = new ArrayList<>();
         for (Tenant tenant : tenantManager.getTenants()) {
-            rows.add(tenant.getID() + "," + tenant.getName() + "," + tenant.getPhone() + "," + tenant.getEmail() + ",,");
+            String propId = (tenant.getProperty() == null) ? "" : String.valueOf(propertyId(tenant.getProperty()));
+            rows.add(tenant.getID() + "," + tenant.getName() + "," + tenant.getPhone() + "," + tenant.getEmail() + "," + propId + ",");
         }
         writeRows("data/tenants.csv", "ID,Name,Phone,Email,PropertyID,LeaseID", rows);
     }
-
+ 
     private Manager findManager(int id) {
         for (Manager manager : managerManager.getManagers()) {
             if (manager.getID() == id) return manager;
         }
         return null;
     }
-
+ 
     private List<String[]> readRows(String path) {
         List<String[]> rows = new ArrayList<>();
         File file = new File(path);
@@ -122,7 +158,7 @@ public class MainFrame extends javax.swing.JFrame {
         }
         return rows;
     }
-
+ 
     private void writeRows(String path, String header, List<String> rows) {
         try (PrintWriter out = new PrintWriter(new FileWriter(path))) {
             out.println(header);
@@ -131,7 +167,108 @@ public class MainFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Could not save " + path + ": " + e.getMessage());
         }
     }
-
+ 
+    // ===== Tenant options: View Property, Leave Feedback, Submit Maintenance Request =====
+ 
+    private void wireTenantButtons() {
+        btnViewProperty.addActionListener(e -> viewMyProperty());
+        btnLeaveFeedback.addActionListener(e -> leaveFeedback());
+        btnSubmitMxReq.addActionListener(e -> submitMaintenanceRequest());
+    }
+ 
+    private Property findProperty(int id) {
+        int index = id - 1;
+        if (index < 0 || index >= propertyManager.getProperties().size()) return null;
+        return propertyManager.getProperties().get(index);
+    }
+ 
+    private int propertyId(Property p) {
+        return propertyManager.getProperties().indexOf(p) + 1;
+    }
+ 
+    private Staff findStaff(int id) {
+        for (Staff s : staffManager.getAllStaff()) {
+            if (s.getID() == id) return s;
+        }
+        return null;
+    }
+ 
+    private String clean(String text) {
+        return text.replace(",", ";").replace("\n", " ").replace("\r", " ");
+    }
+ 
+    private void saveFeedback() {
+        List<String> rows = new ArrayList<>();
+        int id = 1;
+        for (CustomerFeedback f : feedbackManager.getAllFeedback()) {
+            rows.add(id + "," + f.getTenantID() + "," + f.getRating() + "," + clean(f.getFeedback()));
+            id++;
+        }
+        writeRows("data/feedback.csv", "FeedbackID,TenantID,Rating,Comments", rows);
+    }
+ 
+    private void saveRequests() {
+        List<String> rows = new ArrayList<>();
+        int id = 1;
+        for (MaintenanceRequest r : requestManager.getAllRequests()) {
+            String staffId = (r.getAssignedStaff() == null) ? "" : String.valueOf(r.getAssignedStaff().getID());
+            rows.add(id + "," + propertyId(r.getAddress()) + "," + clean(r.getDateOfRequest()) + ","
+                    + clean(r.getStatus()) + "," + clean(r.getIssue()) + "," + staffId);
+            id++;
+        }
+        writeRows("data/maintenance_requests.csv", "RequestID,PropertyID,Date,Status,Issue,AssignedStaffID", rows);
+    }
+ 
+    private void viewMyProperty() {
+        if (loggedTenant == null) return;
+        Property p = loggedTenant.getProperty();
+        if (p == null) {
+            JOptionPane.showMessageDialog(this, "No property on file.");
+            return;
+        }
+        String text = "Address: " + p.getAddress() + "\n"
+                + "Size: " + p.getNumBed() + " bed / " + p.getNumBath() + " bath\n"
+                + "Rent: $" + p.getRent() + "\n"
+                + "Occupied: " + (p.getOccupiedStatus() ? "Yes" : "No");
+        JOptionPane.showMessageDialog(this, text, "My Property", JOptionPane.PLAIN_MESSAGE);
+    }
+ 
+    private void leaveFeedback() {
+        if (loggedTenant == null) return;
+        String[] ratings = {"1", "2", "3", "4", "5"};
+        Object choice = JOptionPane.showInputDialog(this, "Rating (1-5):", "Leave Feedback",
+                JOptionPane.QUESTION_MESSAGE, null, ratings, ratings[4]);
+        if (choice == null) return;
+        int rating = Integer.parseInt((String) choice);
+        String comments = JOptionPane.showInputDialog(this, "Comments:");
+        if (comments == null) return;
+        feedbackManager.addFeedback(new CustomerFeedback(loggedTenant.getID(), rating, comments.trim()));
+        saveFeedback();
+        JOptionPane.showMessageDialog(this, "Thanks for the feedback!");
+    }
+ 
+    private void submitMaintenanceRequest() {
+        if (loggedTenant == null) return;
+        if (loggedTenant.getProperty() == null) {
+            JOptionPane.showMessageDialog(this, "You aren't assigned to a property, so a request can't be submitted.");
+            return;
+        }
+        String issue = JOptionPane.showInputDialog(this, "Describe the issue:");
+        if (issue == null) return;
+        issue = issue.trim();
+        if (issue.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No issue entered.");
+            return;
+        }
+        String date = java.time.LocalDate.now().toString();
+        MaintenanceRequest request = loggedTenant.submitRequest(date, issue);
+        if (request != null) {
+            requestManager.addRequeset(request);
+            saveRequests();
+            JOptionPane.showMessageDialog(this, "Maintenance request submitted.");
+        }
+    }
+ 
     private <T extends User> T pickUser(String role, List<T> users) {
         if (users.isEmpty()) {
             JOptionPane.showMessageDialog(this, "No " + role.toLowerCase() + " users in the system.");
@@ -149,7 +286,7 @@ public class MainFrame extends javax.swing.JFrame {
         }
         return null;
     }
-
+ 
 
     /**
      * This method is called from within the constructor to initialize the form.

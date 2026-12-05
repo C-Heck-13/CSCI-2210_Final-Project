@@ -66,4 +66,15 @@ public class CustomerFeedback {
     public void getFullReport() {
         feedbackManager.getFullReport();
     }
+    private int tenantID;
+
+public CustomerFeedback(int tenantID, int rating, String feedback) {
+    this.tenantID = tenantID;
+    this.rating = rating;
+    this.feedback = feedback;
+}
+
+public int getTenantID() {
+    return tenantID;
+}
 }
