@@ -26,11 +26,15 @@ public class MainFrame extends javax.swing.JFrame {
      */
     public MainFrame() {
         loadAllData();
-        initComponents();
+        initComponents();    
+        EditNameBTN.setVisible(false);
+        EditPhoneBTN.setVisible(false);
+        EditRoleBTN.setVisible(false);
         wireTenantButtons();
         setLocationRelativeTo(null);
         showCard("home");
     }
+    
     
     private void showCard(String name) {
         ((java.awt.CardLayout) cardPanel.getLayout()).show(cardPanel, name);
@@ -286,7 +290,20 @@ public class MainFrame extends javax.swing.JFrame {
         }
         return null;
     }
+    
+    // ==== Staff Options: View/Update Maintenace Req, View/Update Personal Info ====
  
+    private void loadMaintenanceReqTXT(ArrayList<MaintenanceRequest> requests){
+        String text = "" ;
+        for(MaintenanceRequest req : requests){
+            text += "Property: " + req.getAddress().getAddress() +"\n";
+            text += "Date of Request: " + req.getDateOfRequest()+"\n";
+            text += "Status: " + req.getStatus()+ "\n";
+            text += "Issue: " + req.getIssue() + "\n";
+            text += "-------------------------------------\n";
+        }
+        MaintenanceReqTXT.setText(text);      
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -327,9 +344,7 @@ public class MainFrame extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         staffLabel = new javax.swing.JLabel();
         btnViewMxRequests = new javax.swing.JButton();
-        btnUpdateMxRequest = new javax.swing.JButton();
         btnStaffViewInfo = new javax.swing.JButton();
-        btnStaffUpdateInfo = new javax.swing.JButton();
         btnStaffLogout = new javax.swing.JButton();
         tenantPanel = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
@@ -343,6 +358,26 @@ public class MainFrame extends javax.swing.JFrame {
         btnTenViewInfo = new javax.swing.JButton();
         btnTenUpdateInfo = new javax.swing.JButton();
         btnTenLogout = new javax.swing.JButton();
+        staffoption1Panel = new javax.swing.JPanel();
+        title = new javax.swing.JLabel();
+        ReturnBtn = new javax.swing.JButton();
+        jSeparator1 = new javax.swing.JSeparator();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        MaintenanceReqTXT = new javax.swing.JTextArea();
+        UpdateStatusBTN = new javax.swing.JButton();
+        staffoption2Panel = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        BackBTN = new javax.swing.JButton();
+        staffIdLBL = new javax.swing.JLabel();
+        staffNameLBL = new javax.swing.JLabel();
+        staffPhoneLBL = new javax.swing.JLabel();
+        staffRoleLBL = new javax.swing.JLabel();
+        staffSupervisorLBL = new javax.swing.JLabel();
+        LoggedinLBL = new javax.swing.JLabel();
+        EditModeBTN = new javax.swing.JButton();
+        EditNameBTN = new javax.swing.JButton();
+        EditPhoneBTN = new javax.swing.JButton();
+        EditRoleBTN = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
@@ -506,13 +541,12 @@ public class MainFrame extends javax.swing.JFrame {
                         .addComponent(btnViewStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(btnCloseLease, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(managerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, managerPanelLayout.createSequentialGroup()
-                            .addGap(40, 40, 40)
-                            .addComponent(btnRemoveManager, javax.swing.GroupLayout.DEFAULT_SIZE, 41, Short.MAX_VALUE))
+                        .addComponent(btnAddStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(managerPanelLayout.createSequentialGroup()
                             .addGap(40, 40, 40)
-                            .addComponent(btnAssignMxReq, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addComponent(btnAddStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(managerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(btnRemoveManager, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 41, Short.MAX_VALUE)
+                                .addComponent(btnAssignMxReq, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(managerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAddProperty, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -543,13 +577,11 @@ public class MainFrame extends javax.swing.JFrame {
         staffLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         staffLabel.setText("Logged in as: [     ]");
 
-        btnViewMxRequests.setText("View Assigned Requests");
+        btnViewMxRequests.setText("View/Update Assigned Requests");
+        btnViewMxRequests.addActionListener(this::btnViewMxRequestsActionPerformed);
 
-        btnUpdateMxRequest.setText("Update Assigned Requests");
-
-        btnStaffViewInfo.setText("View Personal Info");
-
-        btnStaffUpdateInfo.setText("Update Personal Info");
+        btnStaffViewInfo.setText("View/Update Personal Info");
+        btnStaffViewInfo.addActionListener(this::btnStaffViewInfoActionPerformed);
 
         btnStaffLogout.setText("Log Out");
         btnStaffLogout.addActionListener(this::btnStaffLogoutActionPerformed);
@@ -567,18 +599,15 @@ public class MainFrame extends javax.swing.JFrame {
                             .addComponent(staffLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffPanelLayout.createSequentialGroup()
-                        .addGap(0, 253, Short.MAX_VALUE)
-                        .addGroup(staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffPanelLayout.createSequentialGroup()
-                                .addGroup(staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(btnStaffUpdateInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(btnUpdateMxRequest)
-                                    .addComponent(btnStaffViewInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(btnViewMxRequests, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(243, 243, 243))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffPanelLayout.createSequentialGroup()
-                                .addComponent(btnStaffLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(277, 277, 277))))))
+                        .addGap(0, 236, Short.MAX_VALUE)
+                        .addGroup(staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(btnStaffViewInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnViewMxRequests, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(230, 230, 230))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffPanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnStaffLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(287, 287, 287))
         );
         staffPanelLayout.setVerticalGroup(
             staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -589,15 +618,11 @@ public class MainFrame extends javax.swing.JFrame {
                 .addComponent(staffLabel)
                 .addGap(78, 78, 78)
                 .addComponent(btnViewMxRequests, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnUpdateMxRequest, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnStaffViewInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnStaffUpdateInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(52, 52, 52)
+                .addGap(105, 105, 105)
                 .addComponent(btnStaffLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(83, Short.MAX_VALUE))
+                .addContainerGap(118, Short.MAX_VALUE))
         );
 
         cardPanel.add(staffPanel, "staff");
@@ -688,6 +713,157 @@ public class MainFrame extends javax.swing.JFrame {
         );
 
         cardPanel.add(tenantPanel, "tenant");
+
+        staffoption1Panel.setBorder(javax.swing.BorderFactory.createCompoundBorder());
+
+        title.setText("Assigned Maintenance Request");
+
+        ReturnBtn.setText("Return");
+        ReturnBtn.addActionListener(this::ReturnBtnActionPerformed);
+
+        MaintenanceReqTXT.setEditable(false);
+        MaintenanceReqTXT.setColumns(20);
+        MaintenanceReqTXT.setRows(5);
+        jScrollPane1.setViewportView(MaintenanceReqTXT);
+
+        UpdateStatusBTN.setText("Update Requests");
+        UpdateStatusBTN.addActionListener(this::UpdateStatusBTNActionPerformed);
+
+        javax.swing.GroupLayout staffoption1PanelLayout = new javax.swing.GroupLayout(staffoption1Panel);
+        staffoption1Panel.setLayout(staffoption1PanelLayout);
+        staffoption1PanelLayout.setHorizontalGroup(
+            staffoption1PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(staffoption1PanelLayout.createSequentialGroup()
+                .addGroup(staffoption1PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(staffoption1PanelLayout.createSequentialGroup()
+                        .addGap(22, 22, 22)
+                        .addGroup(staffoption1PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jScrollPane1)
+                            .addComponent(jSeparator1)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffoption1PanelLayout.createSequentialGroup()
+                                .addComponent(ReturnBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
+                                .addComponent(UpdateStatusBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(246, 246, 246))))
+                    .addGroup(staffoption1PanelLayout.createSequentialGroup()
+                        .addGap(45, 45, 45)
+                        .addComponent(title, javax.swing.GroupLayout.PREFERRED_SIZE, 462, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(78, Short.MAX_VALUE))
+        );
+        staffoption1PanelLayout.setVerticalGroup(
+            staffoption1PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(staffoption1PanelLayout.createSequentialGroup()
+                .addGap(54, 54, 54)
+                .addComponent(title, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.DEFAULT_SIZE, 13, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(40, 40, 40)
+                .addGroup(staffoption1PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ReturnBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(UpdateStatusBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(50, 50, 50))
+        );
+
+        cardPanel.add(staffoption1Panel, "staffoption1Panel");
+
+        jLabel6.setText("Staff Personal Information");
+
+        BackBTN.setText("Return");
+        BackBTN.addActionListener(this::BackBTNActionPerformed);
+
+        staffIdLBL.setText("Staff ID: ");
+
+        staffNameLBL.setText("Name: ");
+
+        staffPhoneLBL.setText("Phone:");
+
+        staffRoleLBL.setText("Role: ");
+
+        staffSupervisorLBL.setText("Supervisor: ");
+
+        LoggedinLBL.setText("Logged in: ");
+
+        EditModeBTN.setText("Edit Mode");
+        EditModeBTN.addActionListener(this::EditModeBTNActionPerformed);
+
+        EditNameBTN.setText("Edit Name");
+        EditNameBTN.addActionListener(this::EditNameBTNActionPerformed);
+
+        EditPhoneBTN.setText("Edit Phone");
+        EditPhoneBTN.addActionListener(this::EditPhoneBTNActionPerformed);
+
+        EditRoleBTN.setText("Edit Role");
+        EditRoleBTN.addActionListener(this::EditRoleBTNActionPerformed);
+
+        javax.swing.GroupLayout staffoption2PanelLayout = new javax.swing.GroupLayout(staffoption2Panel);
+        staffoption2Panel.setLayout(staffoption2PanelLayout);
+        staffoption2PanelLayout.setHorizontalGroup(
+            staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(staffoption2PanelLayout.createSequentialGroup()
+                .addGap(47, 47, 47)
+                .addGroup(staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(staffoption2PanelLayout.createSequentialGroup()
+                        .addComponent(BackBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(staffoption2PanelLayout.createSequentialGroup()
+                        .addGroup(staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(LoggedinLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 196, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 176, Short.MAX_VALUE)
+                        .addComponent(EditModeBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(118, 118, 118))))
+            .addGroup(staffoption2PanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(EditPhoneBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE)
+                        .addComponent(EditNameBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(EditRoleBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(28, 28, 28)
+                .addGroup(staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(staffSupervisorLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(staffNameLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(staffIdLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(staffPhoneLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(staffRoleLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        staffoption2PanelLayout.setVerticalGroup(
+            staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(staffoption2PanelLayout.createSequentialGroup()
+                .addGap(44, 44, 44)
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(staffoption2PanelLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(LoggedinLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(staffoption2PanelLayout.createSequentialGroup()
+                        .addGap(1, 1, 1)
+                        .addComponent(EditModeBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addComponent(staffIdLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(staffNameLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(EditNameBTN))
+                .addGap(18, 18, 18)
+                .addGroup(staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(staffPhoneLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(EditPhoneBTN))
+                .addGap(18, 18, 18)
+                .addGroup(staffoption2PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(staffRoleLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(EditRoleBTN))
+                .addGap(18, 18, 18)
+                .addComponent(staffSupervisorLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(45, 45, 45)
+                .addComponent(BackBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(66, 66, 66))
+        );
+
+        cardPanel.add(staffoption2Panel, "staffoption2Panel");
 
         jMenu1.setText("File");
 
@@ -780,6 +956,132 @@ public class MainFrame extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Property Management System\nCSCI 2210 Final Project");
     }//GEN-LAST:event_jMenuItem3ActionPerformed
 
+    private void btnViewMxRequestsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewMxRequestsActionPerformed
+        ArrayList<MaintenanceRequest> requests = requestManager.requestsForStaff(loggedStaff);
+        if (requests == null || requests.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "There are currently no maintenance requests.",
+                    "No Requests",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE
+            );
+        } else {
+            loadMaintenanceReqTXT(requests);
+            showCard("staffoption1Panel");
+        }
+    }//GEN-LAST:event_btnViewMxRequestsActionPerformed
+
+    private void ReturnBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReturnBtnActionPerformed
+        showCard("staff");
+    }//GEN-LAST:event_ReturnBtnActionPerformed
+
+    private void UpdateStatusBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateStatusBTNActionPerformed
+        ArrayList<MaintenanceRequest> requests = requestManager.requestsForStaff(loggedStaff);
+        String[] reqChoices = new String[requests.size()];
+        for (int i = 0; i < requests.size(); i++) {
+            MaintenanceRequest r = requests.get(i);
+            reqChoices[i] = (i + 1) + ". " + r.getIssue() + " (" + r.getStatus() + ")";
+        }
+        String pickedRequest = (String) javax.swing.JOptionPane.showInputDialog(
+                this,
+                "Select a maintenance request to update:",
+                "Update Request Status",
+                javax.swing.JOptionPane.QUESTION_MESSAGE,
+                null,
+                reqChoices,
+                reqChoices[0]
+        );
+        //if staff choses to cancel
+        if (pickedRequest == null) {
+            return;
+        }
+        String[] statusChoices = {"Open", "In Progress", "Done"};
+        String newStatus = (String) javax.swing.JOptionPane.showInputDialog(
+                this,
+                "Select new status for:\n" + pickedRequest,
+                "Choose New Status",
+                javax.swing.JOptionPane.QUESTION_MESSAGE,
+                null,
+                statusChoices,
+                statusChoices[1]
+        );
+        if (newStatus == null) {
+            return;
+        }
+        int selectedIndex = Integer.parseInt(pickedRequest.split("\\.")[0]) - 1;
+        MaintenanceRequest target = requests.get(selectedIndex);
+        target.setStatus(newStatus);
+        saveRequests();//saves to file
+        loadMaintenanceReqTXT(requests);
+        javax.swing.JOptionPane.showMessageDialog(this, "Status updated to: " + newStatus);
+    }//GEN-LAST:event_UpdateStatusBTNActionPerformed
+
+    private void BackBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBTNActionPerformed
+        EditNameBTN.setVisible(false);
+        EditPhoneBTN.setVisible(false);
+        EditRoleBTN.setVisible(false);
+        showCard("staff");
+    }//GEN-LAST:event_BackBTNActionPerformed
+
+    private void btnStaffViewInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStaffViewInfoActionPerformed
+        LoggedinLBL.setText("Logged in: " + loggedStaff.getName());
+        
+        staffIdLBL.setText("Staff ID: " + loggedStaff.getID());
+        staffNameLBL.setText("Name: " + loggedStaff.getName());
+        staffPhoneLBL.setText("Phone: " + loggedStaff.getPhone());
+        staffRoleLBL.setText("Role: " + loggedStaff.getRole());
+        staffSupervisorLBL.setText("Supervisor: " + loggedStaff.getSupervisor());
+        
+        showCard("staffoption2Panel");
+    }//GEN-LAST:event_btnStaffViewInfoActionPerformed
+
+    private void EditModeBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditModeBTNActionPerformed
+        boolean show = !EditNameBTN.isVisible();
+        EditNameBTN.setVisible(show);
+        EditPhoneBTN.setVisible(show);
+        EditRoleBTN.setVisible(show);
+    }//GEN-LAST:event_EditModeBTNActionPerformed
+
+    private void EditNameBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditNameBTNActionPerformed
+        String newName = javax.swing.JOptionPane.showInputDialog(
+                this,
+                "Enter new name:",
+                loggedStaff.getName()
+        );
+        if (newName != null && !newName.trim().isEmpty()) {
+            loggedStaff.setName(newName.trim());
+            saveStaff();
+            staffNameLBL.setText("Name: " + loggedStaff.getName());
+            LoggedinLBL.setText("Logged in: " + loggedStaff.getName());
+        }
+    }//GEN-LAST:event_EditNameBTNActionPerformed
+
+    private void EditRoleBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditRoleBTNActionPerformed
+        String newRole = javax.swing.JOptionPane.showInputDialog(
+                this,
+                "Enter new role:",
+                loggedStaff.getRole()
+        );
+        if (newRole != null && !newRole.trim().isEmpty()) {
+            loggedStaff.setName(newRole.trim());
+            saveStaff();
+            staffRoleLBL.setText("Role: " + loggedStaff.getRole());
+        }
+    }//GEN-LAST:event_EditRoleBTNActionPerformed
+
+    private void EditPhoneBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditPhoneBTNActionPerformed
+        String newPhone = javax.swing.JOptionPane.showInputDialog(
+                this,
+                "Enter new Phone:",
+                loggedStaff.getPhone()
+        );
+        if (newPhone != null && !newPhone.trim().isEmpty()) {
+            loggedStaff.setName(newPhone.trim());
+            saveStaff();
+            staffPhoneLBL.setText("Phone: " + loggedStaff.getPhone());
+        }
+    }//GEN-LAST:event_EditPhoneBTNActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -806,6 +1108,15 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BackBTN;
+    private javax.swing.JButton EditModeBTN;
+    private javax.swing.JButton EditNameBTN;
+    private javax.swing.JButton EditPhoneBTN;
+    private javax.swing.JButton EditRoleBTN;
+    private javax.swing.JLabel LoggedinLBL;
+    private javax.swing.JTextArea MaintenanceReqTXT;
+    private javax.swing.JButton ReturnBtn;
+    private javax.swing.JButton UpdateStatusBTN;
     private javax.swing.JButton btnAddManager;
     private javax.swing.JButton btnAddProperty;
     private javax.swing.JButton btnAddStaff;
@@ -822,7 +1133,6 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnRemoveManager;
     private javax.swing.JButton btnStaffLogout;
     private javax.swing.JButton btnStaffOptions;
-    private javax.swing.JButton btnStaffUpdateInfo;
     private javax.swing.JButton btnStaffViewInfo;
     private javax.swing.JButton btnSubmitMxReq;
     private javax.swing.JButton btnTenLogout;
@@ -830,7 +1140,6 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnTenViewInfo;
     private javax.swing.JButton btnTenViewMxReq;
     private javax.swing.JButton btnTenantOptions;
-    private javax.swing.JButton btnUpdateMxRequest;
     private javax.swing.JButton btnViewFeedback;
     private javax.swing.JButton btnViewLease;
     private javax.swing.JButton btnViewLeases;
@@ -846,17 +1155,28 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JLabel managerLabel;
     private javax.swing.JPanel managerPanel;
+    private javax.swing.JLabel staffIdLBL;
     private javax.swing.JLabel staffLabel;
+    private javax.swing.JLabel staffNameLBL;
     private javax.swing.JPanel staffPanel;
+    private javax.swing.JLabel staffPhoneLBL;
+    private javax.swing.JLabel staffRoleLBL;
+    private javax.swing.JLabel staffSupervisorLBL;
+    private javax.swing.JPanel staffoption1Panel;
+    private javax.swing.JPanel staffoption2Panel;
     private javax.swing.JLabel tenantLabel;
     private javax.swing.JPanel tenantPanel;
+    private javax.swing.JLabel title;
     // End of variables declaration//GEN-END:variables
 }
