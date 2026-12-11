@@ -1,0 +1,30 @@
+Name: Connor Heck
+Other Group members: Justin Villegas, Hannah Travis
+
+Tasks accomplished in Stage 4:
+
+- Added method to Manager Options to display all active leases
+- Created Stage4 folder in GitHub Repository
+- Set up initial Frame file
+- Created initial menus for Main menu, Manager menu, Staff menu, and Tenant menu
+- Set functions and created all panels for Manager functions:
+	- Manager Management Panel and associated functions
+	- Staff Management Panel and associated functions
+	- Tenant Management Panel and associated functions
+	- Property Management Panel and associated functions
+	- Lease Management Panel and associated functions
+	- Maintenance Management Panel and associated functions
+- Made recommended updates to UML diagram (changes to code since part 3 in bold)
+- Created and uploaded Readme.txt file for Stage 4
+- Created data folder with initial CSV files for persistent information storage
+	- CSV Files:
+		- feedback.csv
+		- leases.csv
+		- maintenance_requests.csv
+		- managers.csv
+		- properties.csv
+		- rent_records.csv
+		- staff.csv
+		- tenants.csv
+- Created and uploaded Jar file to repository
+- Helped in writing of User Guide
