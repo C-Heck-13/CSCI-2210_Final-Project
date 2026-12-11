@@ -258,7 +258,7 @@
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/pretty house.jpg"/>
+                  <Image iconType="3" name="/images/pretty house.jpg"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="jLabel36"/>
                 <Property name="opaque" type="boolean" value="true"/>
@@ -518,7 +518,7 @@
             <Component class="javax.swing.JLabel" name="jLabel43">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/pretty house.jpg"/>
+                  <Image iconType="3" name="/images/pretty house.jpg"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="jLabel36"/>
               </Properties>
@@ -680,7 +680,7 @@
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/pretty house.jpg"/>
+                  <Image iconType="3" name="/images/pretty house.jpg"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="jLabel36"/>
                 <Property name="opaque" type="boolean" value="true"/>
@@ -929,7 +929,7 @@
             <Component class="javax.swing.JLabel" name="jLabel45">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/pretty house.jpg"/>
+                  <Image iconType="3" name="/images/pretty house.jpg"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="jLabel36"/>
               </Properties>
