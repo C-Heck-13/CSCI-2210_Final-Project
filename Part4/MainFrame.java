@@ -122,7 +122,15 @@ public class MainFrame extends javax.swing.JFrame {
                 p.setTenant(t);
             }
         }
-        
+        for (String[] row : readRows("data/rent_records.csv")) {
+    if (row.length >= 5) {
+        Tenant t = tenantManager.findTenant(Integer.parseInt(row[1].trim()));
+        if (t != null && t.getProperty() != null) {
+            t.getProperty().setRentRecord(new Rent(Float.parseFloat(row[2].trim()),
+                    Float.parseFloat(row[3].trim()), row[4], t));
+        }
+    }
+}
         for (String[] row : readRows("data/feedback.csv")) {
             if (row.length >= 4) {
                 feedbackManager.addFeedback(new CustomerFeedback(Integer.parseInt(row[1].trim()),
@@ -204,10 +212,15 @@ public class MainFrame extends javax.swing.JFrame {
     // ===== Tenant options: View Property, Leave Feedback, Submit Maintenance Request =====
  
     private void wireTenantButtons() {
-        btnViewProperty.addActionListener(e -> viewMyProperty());
-        btnLeaveFeedback.addActionListener(e -> leaveFeedback());
-        btnSubmitMxReq.addActionListener(e -> submitMaintenanceRequest());
-    }
+    btnViewProperty.addActionListener(e -> viewMyProperty());
+    btnLeaveFeedback.addActionListener(e -> leaveFeedback());
+    btnSubmitMxReq.addActionListener(e -> submitMaintenanceRequest());
+    btnTenViewMxReq.addActionListener(e -> viewMyRequests());
+    btnViewLease.addActionListener(e -> viewMyLease());
+    btnPayRent.addActionListener(e -> payRent());
+    btnTenViewInfo.addActionListener(e -> viewMyInfo());
+    btnTenUpdateInfo.addActionListener(e -> updateMyInfo());
+}
  
     private Property findProperty(int id) {
         int index = id - 1;
@@ -441,8 +454,120 @@ public class MainFrame extends javax.swing.JFrame {
         }
         writeRows("data/leases.csv", "LeaseID,ManagerID,TenantID,PropertyID,OtherOccupants,Term,SecurityDeposit", rows);
     }
-    
-    
+    private void viewMyRequests() {
+    if (loggedTenant == null) return;
+    Property p = loggedTenant.getProperty();
+    if (p == null) {
+        JOptionPane.showMessageDialog(this, "No property on file.");
+        return;
+    }
+    StringBuilder sb = new StringBuilder();
+    for (MaintenanceRequest r : requestManager.getAllRequests()) {
+        if (r.getAddress() == p) {
+            sb.append("Date: ").append(r.getDateOfRequest()).append("\n")
+              .append("Status: ").append(r.getStatus()).append("\n")
+              .append("Issue: ").append(r.getIssue()).append("\n")
+              .append("Assigned To: ")
+              .append(r.getAssignedStaff() == null ? "Unassigned" : r.getAssignedStaff().getName())
+              .append("\n\n");
+        }
+    }
+    if (sb.length() == 0) sb.append("No maintenance requests found.");
+    javax.swing.JTextArea area = new javax.swing.JTextArea(sb.toString(), 12, 40);
+    area.setEditable(false);
+    JOptionPane.showMessageDialog(this, new javax.swing.JScrollPane(area),
+            "My Maintenance Requests", JOptionPane.PLAIN_MESSAGE);
+}
+
+private void viewMyLease() {
+    if (loggedTenant == null) return;
+    Lease l = loggedTenant.getLease();
+    if (l == null) {
+        JOptionPane.showMessageDialog(this, "No lease on file.");
+        return;
+    }
+    String text = "Property: " + l.getAddress().getAddress() + "\n"
+            + "Monthly Rent: " + money(l.getAddress().getRent()) + "\n"
+            + "Term: " + l.getTerm() + "\n"
+            + "Security Deposit: $" + l.getSecurityDeposit() + "\n"
+            + "Other Occupants: " + l.getOtherOccupants();
+    JOptionPane.showMessageDialog(this, text, "My Lease", JOptionPane.PLAIN_MESSAGE);
+}
+
+private void payRent() {
+    if (loggedTenant == null) return;
+    Property p = loggedTenant.getProperty();
+    if (p == null) {
+        JOptionPane.showMessageDialog(this, "You aren't assigned to a property.");
+        return;
+    }
+    Rent rent = p.getRentRecord();
+    if (rent == null) {
+        rent = new Rent(p.getRent(), p.getRent(), "1st of Month", loggedTenant);
+        p.setRentRecord(rent);
+    }
+    if (rent.getBalance() <= 0) {
+        JOptionPane.showMessageDialog(this, "No balance due.");
+        return;
+    }
+    String input = JOptionPane.showInputDialog(this,
+            "Balance due: " + money(rent.getBalance()) + "\nPayment amount:");
+    if (input == null) return;
+    try {
+        float amount = Float.parseFloat(input.trim().replace("$", ""));
+        if (amount <= 0 || amount > rent.getBalance()) {
+            JOptionPane.showMessageDialog(this, "Enter an amount above $0 and no more than the balance due.");
+            return;
+        }
+        float newBalance = rent.makePayment(rent.getBalance(), amount);
+        saveRent();
+        JOptionPane.showMessageDialog(this, "Payment received. New balance: " + money(newBalance));
+    } catch (NumberFormatException ex) {
+        JOptionPane.showMessageDialog(this, "Please enter a valid number.");
+    }
+}
+
+private void viewMyInfo() {
+    if (loggedTenant == null) return;
+    String text = "ID: " + loggedTenant.getID() + "\n"
+            + "Name: " + loggedTenant.getName() + "\n"
+            + "Phone: " + loggedTenant.getPhone() + "\n"
+            + "Email: " + loggedTenant.getEmail();
+    JOptionPane.showMessageDialog(this, text, "My Information", JOptionPane.PLAIN_MESSAGE);
+}
+
+private void updateMyInfo() {
+    if (loggedTenant == null) return;
+    javax.swing.JTextField phoneField = new javax.swing.JTextField(loggedTenant.getPhone());
+    javax.swing.JTextField emailField = new javax.swing.JTextField(loggedTenant.getEmail());
+    Object[] form = {"Phone:", phoneField, "Email:", emailField};
+    int result = JOptionPane.showConfirmDialog(this, form, "Update Personal Information",
+            JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+    if (result != JOptionPane.OK_OPTION) return;
+    String phone = phoneField.getText().trim();
+    String email = emailField.getText().trim();
+    if (phone.isEmpty() || email.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Phone and email can't be blank.");
+        return;
+    }
+    loggedTenant.setPhone(phone);
+    loggedTenant.setEmail(email);
+    saveTenants();
+    JOptionPane.showMessageDialog(this, "Information updated.");
+}
+    private void saveRent() {
+    List<String> rows = new ArrayList<>();
+    int id = 1;
+    for (Tenant t : tenantManager.getTenants()) {
+        Property p = t.getProperty();
+        if (p == null || p.getRentRecord() == null) continue;
+        Rent r = p.getRentRecord();
+        rows.add(id + "," + t.getID() + "," + r.getRentAmount() + "," + r.getBalance()
+                + "," + clean(r.getDateDue()));
+        id++;
+    }
+    writeRows("data/rent_records.csv", "RentID,TenantID,RentAmount,Balance,DateDue", rows);
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
