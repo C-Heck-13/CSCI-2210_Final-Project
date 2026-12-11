@@ -1,0 +1,7 @@
+Hannah Travis Stage 4
+What I did-
+Coded our new Update Personal info methods in Staff/Tenant Options
+Created the Staff Panels/functions
+Designed each GUI panel to look pretty
+Helped get screenshots for User Guide(Staff functions)
+Started the UML diagram update pdf
