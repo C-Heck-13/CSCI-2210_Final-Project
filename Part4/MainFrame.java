@@ -829,7 +829,7 @@ private void updateMyInfo() {
         jLabel37.setBounds(220, 180, 210, 280);
 
         jLabel36.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel36.setIcon(new javax.swing.ImageIcon("C:\\Users\\water\\Downloads\\pretty house.jpg")); // NOI18N
+        jLabel36.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pretty house.jpg"))); // NOI18N
         jLabel36.setText("jLabel36");
         jLabel36.setOpaque(true);
         homePanel.add(jLabel36);
@@ -912,7 +912,7 @@ private void updateMyInfo() {
         managerPanel.add(jLabel49);
         jLabel49.setBounds(190, 120, 280, 470);
 
-        jLabel43.setIcon(new javax.swing.ImageIcon("C:\\Users\\water\\Downloads\\pretty house.jpg")); // NOI18N
+        jLabel43.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pretty house.jpg"))); // NOI18N
         jLabel43.setText("jLabel36");
         managerPanel.add(jLabel43);
         jLabel43.setBounds(0, 0, 680, 600);
@@ -965,7 +965,7 @@ private void updateMyInfo() {
         jLabel50.setBounds(190, 140, 280, 280);
 
         jLabel44.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel44.setIcon(new javax.swing.ImageIcon("C:\\Users\\water\\Downloads\\pretty house.jpg")); // NOI18N
+        jLabel44.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pretty house.jpg"))); // NOI18N
         jLabel44.setText("jLabel36");
         jLabel44.setOpaque(true);
         staffPanel.add(jLabel44);
@@ -1045,7 +1045,7 @@ private void updateMyInfo() {
         tenantPanel.add(jLabel51);
         jLabel51.setBounds(80, 190, 500, 380);
 
-        jLabel45.setIcon(new javax.swing.ImageIcon("C:\\Users\\water\\Downloads\\pretty house.jpg")); // NOI18N
+        jLabel45.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pretty house.jpg"))); // NOI18N
         jLabel45.setText("jLabel36");
         tenantPanel.add(jLabel45);
         jLabel45.setBounds(0, 0, 680, 600);
